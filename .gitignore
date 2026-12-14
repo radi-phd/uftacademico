@@ -13,11 +13,9 @@ __pycache__/
 # Contêm matrícula, etnia, data de nascimento e, no
 # "_completo" e na "Copia", NOME e CPF.
 # ---------------------------------------------------------
-*.ods
 *.xlsx
 *.csv
 .~lock.*
-auditoria_base_*.json
 
 # ---------------------------------------------------------
 # Arquivos locais de trabalho (não fazem parte do painel)

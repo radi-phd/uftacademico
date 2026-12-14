@@ -1,6 +1,5 @@
 streamlit>=1.50
-pandas>=2.1
+pandas
 numpy
-plotly>=5.20
-openpyxl
-xlsxwriter>=3.1
+plotly
+xlsxwriter
