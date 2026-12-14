@@ -83,6 +83,31 @@ CSS_SIDEBAR = '''
     background: linear-gradient(180deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
     border-right: 1px solid rgba(255,255,255,.08);
 }
+/* Mantém os controles nativos de abrir/fechar, substituindo só o desenho do ícone. */
+[data-testid="stSidebarCollapseButton"] button,
+button[data-testid="stExpandSidebarButton"],
+[data-testid="stExpandSidebarButton"] button {
+    position: relative;
+}
+[data-testid="stSidebarCollapseButton"] button :is(svg, .material-symbols-outlined, [data-testid="stIconMaterial"]),
+button[data-testid="stExpandSidebarButton"] :is(svg, .material-symbols-outlined, [data-testid="stIconMaterial"]),
+[data-testid="stExpandSidebarButton"] button :is(svg, .material-symbols-outlined, [data-testid="stIconMaterial"]) {
+    visibility: hidden !important;
+}
+[data-testid="stSidebarCollapseButton"] button::after,
+button[data-testid="stExpandSidebarButton"]::after,
+[data-testid="stExpandSidebarButton"] button::after {
+    content: "☰";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: currentColor;
+}
 [data-testid="stSidebar"] * { color: white !important; }
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #CBD5E1 !important; }
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
@@ -226,6 +251,58 @@ CSS_COMPONENTES = '''
 .resumo-filtros .chip {
     background: white; border: 1px solid var(--cor-borda); border-radius: 999px;
     padding: 3px 12px; color: var(--cor-primaria); font-weight: 600;
+}
+
+/* Cabeçalho fixo compacto, com ajustes próprios para telas estreitas. */
+#uft-header-sticky { gap: 14px !important; padding: 10px 24px !important; }
+#uft-header-sticky > div:first-child {
+    width: 42px !important; height: 42px !important; padding: 4px !important;
+    box-sizing: border-box !important; border-radius: 8px !important;
+}
+#uft-header-sticky > div:first-child img { width: auto !important; height: 34px !important; }
+#uft-header-sticky > div:last-child { min-width: 0; }
+#uft-header-sticky > div:last-child > div:first-child {
+    font-size: 1.05rem !important; line-height: 1.2; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+}
+
+@media (max-width: 600px) {
+    #uft-header-original {
+        padding: 18px 16px !important; gap: 12px !important;
+        border-radius: 10px !important;
+    }
+    #uft-header-original > div:first-child {
+        width: 52px !important; height: 52px !important; padding: 5px !important;
+        box-sizing: border-box !important; border-radius: 9px !important;
+    }
+    #uft-header-original > div:first-child img { width: auto !important; height: 42px !important; }
+    #uft-header-original > div:last-child { min-width: 0; }
+    #uft-header-original > div:last-child > div:first-child {
+        font-size: 1.05rem !important; line-height: 1.2;
+    }
+    #uft-header-original > div:last-child > div:last-child {
+        font-size: 0.72rem !important; line-height: 1.35;
+    }
+    #uft-header-sticky {
+        gap: 10px !important; padding: 8px 12px !important;
+        border-radius: 0 0 10px 10px !important;
+    }
+    #uft-header-sticky > div:first-child {
+        width: 36px !important; height: 36px !important; padding: 3px !important;
+        border-radius: 7px !important;
+    }
+    #uft-header-sticky > div:first-child img { height: 30px !important; }
+    #uft-header-sticky > div:last-child > div:first-child {
+        font-size: clamp(0.76rem, 3.7vw, 0.94rem) !important;
+        letter-spacing: -0.025em !important;
+    }
+}
+
+@media (max-width: 360px) {
+    #uft-header-sticky { gap: 8px !important; padding-right: 9px !important; padding-left: 9px !important; }
+    #uft-header-sticky > div:first-child { width: 32px !important; height: 32px !important; }
+    #uft-header-sticky > div:first-child img { height: 26px !important; }
+    #uft-header-sticky > div:last-child > div:first-child { font-size: 0.76rem !important; }
 }
 
 /* Comparação com a UFT nos cartões do topo */

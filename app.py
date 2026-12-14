@@ -28,7 +28,8 @@ from src.painel.aba import render_painel
 from src.ui.carga import carregar_dados
 from src.ui.estilos import aplicar_estilos
 from src.ui.layout import (
-    cabecalho, configurar_pagina, marca_sidebar, resumo_filtros, rodape,
+    cabecalho, configurar_pagina, header_dinamico, marca_sidebar,
+    resumo_filtros, rodape,
 )
 from src.ui.sidebar import filtros_sidebar
 
@@ -45,6 +46,7 @@ def main() -> None:
     marca_sidebar()
     filtros = filtros_sidebar(base)
     cabecalho()
+    header_dinamico()
     resumo_filtros(filtros, base)
 
     # 4. Números do filtro atual (em cache por combinação de filtros)

@@ -3,6 +3,7 @@
 from html import escape
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from src.config import (
     CAMINHO_LOGO, COR_ACENTO, COR_PRIMARIA, COR_SECUNDARIA, TITULO_PAGINA,
@@ -37,7 +38,7 @@ def cabecalho() -> None:
     """Faixa azul com o título do painel."""
     st.markdown(
         f"""
-<div style="
+<div id="uft-header-original" style="
     background: linear-gradient(135deg, {COR_PRIMARIA} 0%, {COR_SECUNDARIA} 60%, {COR_ACENTO} 100%);
     border-radius: 12px;
     padding: 26px 32px;
@@ -59,6 +60,73 @@ def cabecalho() -> None:
 </div>
 """,
         unsafe_allow_html=True
+    )
+
+
+def header_dinamico() -> None:
+    """Mostra uma cópia compacta do cabeçalho enquanto a página está rolada."""
+    components.html(
+        """
+<script>
+(() => {
+  const parent = window.parent;
+  const doc = parent.document;
+  const mount = () => {
+    const original = doc.getElementById('uft-header-original');
+    if (!original) return false;
+
+    if (parent.__uftHeaderCleanup) parent.__uftHeaderCleanup();
+    const sticky = original.cloneNode(true);
+    sticky.id = 'uft-header-sticky';
+    sticky.classList.add('uft-header-sticky');
+    Object.assign(sticky.style, {
+      position: 'fixed', top: '0', left: '0', width: '100%',
+      zIndex: '999999', boxSizing: 'border-box', borderRadius: '0 0 12px 12px',
+      padding: '10px 24px', margin: '0', opacity: '0',
+      transform: 'translateY(-12px)', pointerEvents: 'none',
+      transition: 'opacity 180ms ease, transform 180ms ease'
+    });
+    const subtitle = sticky.querySelector('div[style*="flex: 1"] > div:last-child');
+    if (subtitle) subtitle.style.display = 'none';
+    doc.body.appendChild(sticky);
+
+    let frame = 0;
+    const scrollAreas = [parent, ...doc.querySelectorAll(
+      '[data-testid="stAppViewContainer"], [data-testid="stMain"], section.main'
+    )].filter((el) => {
+      if (el === parent) return true;
+      const style = parent.getComputedStyle(el);
+      return /(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight;
+    });
+    const update = () => {
+      frame = 0;
+      const scrolled = scrollAreas.some((el) =>
+        (el === parent ? parent.scrollY : el.scrollTop) > 0
+      );
+      sticky.style.opacity = scrolled ? '1' : '0';
+      sticky.style.transform = scrolled ? 'translateY(0)' : 'translateY(-12px)';
+      sticky.style.pointerEvents = scrolled ? 'auto' : 'none';
+    };
+    const onScroll = () => { if (!frame) frame = parent.requestAnimationFrame(update); };
+    scrollAreas.forEach((el) => el.addEventListener('scroll', onScroll, { passive: true }));
+    parent.__uftHeaderCleanup = () => {
+      scrollAreas.forEach((el) => el.removeEventListener('scroll', onScroll));
+      sticky.remove();
+    };
+    update();
+    return true;
+  };
+  if (!mount()) {
+    const observer = new parent.MutationObserver(() => {
+      if (mount()) observer.disconnect();
+    });
+    observer.observe(doc.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+        """,
+        height=0,
+        scrolling=False,
     )
 
 
