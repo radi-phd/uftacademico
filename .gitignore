@@ -1,31 +1,14 @@
-# ---------------------------------------------------------
 # Python
-# ---------------------------------------------------------
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
 .env
-.venv
+.venv/
+.idea/
 
-# ---------------------------------------------------------
-# DADOS DE ALUNOS (LGPD) — NUNCA ENVIAR AO GITHUB
-# Contêm matrícula, etnia, data de nascimento e, no
-# "_completo" e na "Copia", NOME e CPF.
-# ---------------------------------------------------------
-*.ods
+# Dados de alunos (LGPD) — nunca enviar ao GitHub
 *.xlsx
 *.csv
 .~lock.*
-auditoria_base_*.json
 
-# ---------------------------------------------------------
-# Arquivos locais de trabalho (não fazem parte do painel)
-# ---------------------------------------------------------
+# Arquivos locais de trabalho
 .claude/
-gitignore
-
-# Versões de trabalho do painel. Só o indicadores2_uft.py vai para o
-# GitHub: é o arquivo que o Streamlit Cloud executa.
-indicadores*_uft*.py
-!indicadores2_uft.py
