@@ -50,13 +50,13 @@ class ResultadosPainel:
     show_spinner="Calculando indicadores…",
 )
 def calcular_painel(versao_arquivo, campi: tuple, cursos: tuple,
-                    anos: tuple, tolerancia: int):
+                    anos: tuple, tolerancia: int, grupo_estudantil: tuple = ("Geral",)):
     """
     Todos os números do painel para uma combinação de filtros.
     Retorna None quando o filtro não tem alunos.
     """
     base = carregar_base(CAMINHO_ODS, versao_arquivo)
-    df = filtrar_base(base, campi, cursos, anos, tolerancia)
+    df = filtrar_base(base, campi, cursos, anos, tolerancia, grupo_estudantil)
     if df.empty:
         return None
 
