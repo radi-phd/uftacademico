@@ -25,6 +25,7 @@ import streamlit as st
 from src.dados.resultados import calcular_painel
 from src.metodologia.aba import mostrar_metodologia
 from src.painel.aba import render_painel
+from src.quadro_vagas.aba import render_quadro_vagas
 from src.ui.carga import carregar_dados
 from src.ui.estilos import aplicar_estilos
 from src.ui.layout import (
@@ -65,9 +66,14 @@ def main() -> None:
     )
 
     # 5. Abas
-    aba_painel, aba_metodo = st.tabs([":material/analytics: Painel de Indicadores", ":material/menu_book: Entenda os Cálculos"])
+    mostrar_quadro_vagas = filtros.grupo_estudantil == ("Geral",)
+    rotulos_abas = [":material/analytics: Painel de Indicadores"]
+    if mostrar_quadro_vagas:
+        rotulos_abas.append(":material/stacked_bar_chart: Quadro de Vagas")
+    rotulos_abas.append(":material/menu_book: Entenda os Cálculos")
+    abas = st.tabs(rotulos_abas)
 
-    with aba_painel:
+    with abas[0]:
         render_painel(
             resultados,
             resultados_uft,
@@ -76,7 +82,13 @@ def main() -> None:
             versao_arquivo=versao_arquivo,
         )
 
-    with aba_metodo:
+    indice_metodo = 1
+    if mostrar_quadro_vagas:
+        with abas[1]:
+            render_quadro_vagas(filtros, base)
+        indice_metodo = 2
+
+    with abas[indice_metodo]:
         mostrar_metodologia(
             resultados=resultados,
             funil=base.funil,
