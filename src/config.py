@@ -28,9 +28,9 @@ TITULO_PAGINA = "Indicadores Acadêmicos · UFT · v11"
 # PALETA INSTITUCIONAL
 # (as cores também viram variáveis CSS: --cor-primaria, --cor-fundo, ...)
 # ------------------------------------------------------------
-COR_PRIMARIA   = "#002B49"
-COR_SECUNDARIA = "#0A2540"
-COR_ACENTO     = "#008566"
+COR_PRIMARIA   = "#0A2540"
+COR_SECUNDARIA = "#005385"
+COR_ACENTO     = "#01897f"
 COR_DESTAQUE   = "#F3A61E"
 COR_FUNDO      = "#F4F6F9"
 COR_CARD       = "#FFFFFF"
@@ -198,14 +198,14 @@ COLUNAS_OBRIGATORIAS = [
     "ANO_INGRESSO", "PERIODO_INGRESSO", "FORMAINGRESSO",
     "FORMAEVASAO", "ANO_EVASAO", "PERIODO_EVASAO", "DURAÇÃO-SEM",
 ]
-COLUNAS_OPCIONAIS = COLUNAS_TURNO + ["DURAÇÃO-ANO"]
+COLUNAS_OPCIONAIS = COLUNAS_TURNO + ["DURAÇÃO-ANO", "ETNIA"]
 
 # Dados pessoais: nunca entram na base nem na comparação de cópias (LGPD).
 COLUNAS_PESSOAIS = {"NOME", "CPF", "CPF_NUM"}
 
 # Textos repetidos guardados como "category" (ocupam bem menos memória).
 COLUNAS_CATEGORIA = [
-    "CAMPUS", "COD_CURSO", "CURSO", "FORMAINGRESSO", "FORMAEVASAO",
+    "CAMPUS", "COD_CURSO", "CURSO", "FORMAINGRESSO", "FORMAEVASAO", "ETNIA",
     "PERIODO_INGRESSO", "PERIODO_EVASAO", "PRAZO_FONTE", "SITUACAO_GRUPO",
 ] + COLUNAS_TURNO
 

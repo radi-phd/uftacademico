@@ -60,7 +60,7 @@ def main() -> None:
 
     # UFT inteira no mesmo período, para comparar (só quando o filtro é parcial).
     resultados_uft = (
-        calcular_painel(versao_arquivo, (), (), filtros.anos, filtros.tolerancia)
+        calcular_painel(versao_arquivo, (), (), filtros.anos, filtros.tolerancia, filtros.grupo_estudantil)
         if filtros.restringe else None
     )
 

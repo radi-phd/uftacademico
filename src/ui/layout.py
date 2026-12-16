@@ -148,8 +148,9 @@ def resumo_filtros(filtros, base) -> None:
         '<div class="resumo-filtros">Mostrando:'
         f'<span class="chip">:material/location_on: {escape(txt_campus)}</span>'
         f'<span class="chip">:material/list_alt: {escape(txt_curso)}</span>'
+        f'<span class="chip">:material/groups: Grupo estudantil: {escape(", ".join(filtros.grupo_estudantil) if filtros.grupo_estudantil else "Geral")}</span>'
         f'<span class="chip">:material/calendar_month: {filtros.anos[0]}–{filtros.anos[1]}</span>'
-        f'<span class="chip">:material/schedule: tolerância {filtros.tolerancia} ano(s)</span></div>'
+        f'<span class="chip">:material/schedule: Tolerância {filtros.tolerancia} ano(s)</span></div>'
     )
     st.markdown(materializar_icones(resumo), unsafe_allow_html=True)
 

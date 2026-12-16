@@ -21,15 +21,16 @@ class Filtros:
     cursos: tuple         # vazio = todos (códigos)
     anos: tuple           # (início, fim)
     tolerancia: int
+    grupo_estudantil: tuple
 
     def chave(self) -> tuple:
         """Argumentos de calcular_painel / filtrar_base, nesta ordem."""
-        return self.campi, self.cursos, self.anos, self.tolerancia
+        return self.campi, self.cursos, self.anos, self.tolerancia, self.grupo_estudantil
 
     @property
     def restringe(self) -> bool:
         """True quando o filtro olha só parte da UFT (campus ou curso)."""
-        return bool(self.campi or self.cursos)
+        return bool(self.campi or self.cursos or (self.grupo_estudantil and "Geral" not in self.grupo_estudantil))
 
 
 def _passo(numero, titulo):
@@ -47,17 +48,42 @@ def filtros_sidebar(base: BaseIndicadores) -> Filtros:
         "f_cursos": [],
         "f_anos": (base.ano_min, base.ano_max),
         "f_tolerancia": TOLERANCIA_PADRAO,
+        "f_grupo_estudantil": ["Geral"],
+        "f_grupo_estudantil_anterior": ["Geral"],
     }
     # O valor inicial de cada filtro vem só daqui (os controles não recebem
     # "value="), para o botão Limpar poder reescrevê-los sem conflito.
     for chave, valor in padrao.items():
         st.session_state.setdefault(chave, valor)
 
+    # Migra a seleção simples da versão anterior e mantém Geral exclusivo.
+    atual = st.session_state["f_grupo_estudantil"]
+    if isinstance(atual, str):
+        atual = [atual]
+    if "Geral" in atual and len(atual) > 1:
+        atual = ["Geral"]
+    st.session_state["f_grupo_estudantil"] = atual
+    st.session_state["f_grupo_estudantil_anterior"] = list(atual)
+
+    def ajustar_grupo_estudantil():
+        selecionados = st.session_state["f_grupo_estudantil"]
+        anteriores = st.session_state["f_grupo_estudantil_anterior"]
+        adicionados = set(selecionados) - set(anteriores)
+        if "Geral" in adicionados:
+            selecionados = ["Geral"]
+        elif "Geral" in selecionados and len(selecionados) > 1:
+            selecionados = [item for item in selecionados if item != "Geral"]
+        elif not selecionados:
+            selecionados = ["Geral"]
+        st.session_state["f_grupo_estudantil"] = selecionados
+        st.session_state["f_grupo_estudantil_anterior"] = list(selecionados)
+
     def limpar_filtros():
         # Grava o padrão em cada controle (em vez de apagar a chave): assim a
         # tela também é atualizada, e não só os números.
         for chave, valor in padrao.items():
             st.session_state[chave] = list(valor) if isinstance(valor, list) else valor
+        st.session_state["f_grupo_estudantil_anterior"] = ["Geral"]
 
     col_titulo, col_limpar = st.sidebar.columns([3, 2], vertical_alignment="center")
     col_titulo.markdown("#### :material/search: Filtros")
@@ -102,8 +128,24 @@ def filtros_sidebar(base: BaseIndicadores) -> Filtros:
         else "Deixe vazio para ver todos. Busque por nome ou código."
     )
 
+    # ---- 3. Grupo estudantil --------------------------------------------
+    _passo(3, "Grupo estudantil")
+    opcoes_grupo = ["Geral", "Indígenas", "Pretos", "Pardos", "Quilombolas"]
+    grupo_sel = st.sidebar.pills(
+        "Grupo estudantil",
+        opcoes_grupo,
+        selection_mode="multi", key="f_grupo_estudantil",
+        on_change=ajustar_grupo_estudantil, label_visibility="collapsed",
+    )
+    selecionados_grupo = set(grupo_sel or ("Geral",))
+    grupo_sel = tuple(opcao for opcao in opcoes_grupo if opcao in selecionados_grupo)
+    st.sidebar.caption(
+        "Todos os estudantes." if "Geral" in grupo_sel
+        else f"{len(grupo_sel)} grupo(s) selecionado(s)."
+    )
+
     # ---- 3. Período -------------------------------------------------------
-    _passo(3, "Ano de ingresso")
+    _passo(4, "Ano de ingresso")
     anos_sel = st.sidebar.slider(
         "Ano de ingresso", base.ano_min, base.ano_max,
         key="f_anos", label_visibility="collapsed",
@@ -121,4 +163,4 @@ def filtros_sidebar(base: BaseIndicadores) -> Filtros:
             ),
         )
 
-    return Filtros(campi_sel, cursos_sel, tuple(anos_sel), int(tolerancia))
+    return Filtros(campi_sel, cursos_sel, tuple(anos_sel), int(tolerancia), grupo_sel)

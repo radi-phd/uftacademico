@@ -8,6 +8,7 @@ copiava a base inteira a cada clique de cada usuário). Por isso a base
 """
 
 import os
+import unicodedata
 from dataclasses import dataclass
 
 import pandas as pd
@@ -112,8 +113,17 @@ def carregar_base(caminho: str, versao_arquivo) -> BaseIndicadores:
     )
 
 
+def _chave_grupo(valor) -> str:
+    """Normaliza apenas caixa e acentos para comparar rótulos registrados."""
+    texto = "" if pd.isna(valor) else str(valor).strip().casefold()
+    return "".join(
+        c for c in unicodedata.normalize("NFD", texto)
+        if unicodedata.category(c) != "Mn"
+    )
+
+
 def filtrar_base(base: BaseIndicadores, campi: tuple, cursos: tuple,
-                 anos: tuple, tolerancia: int) -> pd.DataFrame:
+                 anos: tuple, tolerancia: int, grupo_estudantil: tuple = ("Geral",)) -> pd.DataFrame:
     """
     Recorte da base conforme os filtros + regra de retenção.
     `campi`/`cursos` vazios = todos. Retorna um DataFrame NOVO, com a
@@ -125,5 +135,20 @@ def filtrar_base(base: BaseIndicadores, campi: tuple, cursos: tuple,
         mask = mask & df["CAMPUS"].isin(campi)
     if cursos:
         mask = mask & df["COD_CURSO"].isin(cursos)
+    grupos = set(grupo_estudantil or ("Geral",))
+    if "Geral" not in grupos:
+        grupo_mask = pd.Series(False, index=df.index)
+        etnias = {"Indígenas": "indigena", "Pretos": "preta", "Pardos": "parda"}
+        if "ETNIA" in df.columns:
+            etnia_normalizada = df["ETNIA"].map(_chave_grupo)
+            for rotulo, valor in etnias.items():
+                if rotulo in grupos:
+                    grupo_mask |= etnia_normalizada.eq(valor)
+        if "Quilombolas" in grupos:
+            # Regra documentada na planilha citada: FORMAINGRESSO contendo
+            # "Quilombola". Os grupos podem se sobrepor; a máscara OR evita
+            # contar o mesmo vínculo mais de uma vez.
+            grupo_mask |= df["FORMAINGRESSO"].map(_chave_grupo).str.contains("quilombola", regex=False)
+        mask &= grupo_mask
     recorte = df.loc[mask]
     return recorte.assign(SITUACAO_GRUPO_FINAL=situacao_final(recorte, tolerancia))
