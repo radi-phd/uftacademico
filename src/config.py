@@ -28,9 +28,9 @@ TITULO_PAGINA = "Indicadores Acadêmicos · UFT · v11"
 # PALETA INSTITUCIONAL
 # (as cores também viram variáveis CSS: --cor-primaria, --cor-fundo, ...)
 # ------------------------------------------------------------
-COR_PRIMARIA   = "#002B49"
-COR_SECUNDARIA = "#0A2540"
-COR_ACENTO     = "#008566"
+COR_PRIMARIA   = "#0A2540"
+COR_SECUNDARIA = "#005385"
+COR_ACENTO     = "#01897f"
 COR_DESTAQUE   = "#F3A61E"
 COR_FUNDO      = "#F4F6F9"
 COR_CARD       = "#FFFFFF"
