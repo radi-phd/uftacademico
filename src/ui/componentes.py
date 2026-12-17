@@ -82,7 +82,8 @@ def kpi_card(icone, valor, label, cor, subtitulo="", ajuda="", comparacao=""):
         dica = ' title="' + "&#10;".join(escape(l, quote=True) for l in ajuda_sem_atalhos.split("\n")) + '"'
         marca = ' <span style="opacity:0.55;">:material/info:</span>'
     return materializar_icones(
-        f'<div{dica} style="background:white;border:1px solid {COR_BORDA};border-radius:14px;'
+        f'<div{dica} style="background:linear-gradient(145deg,#FFFFFF 0%,#F5F8FB 100%);'
+        f'border:1px solid {COR_BORDA};border-radius:14px;'
         f'padding:16px 14px;flex:1;min-width:125px;position:relative;{"cursor:help;" if ajuda else ""}">'
         f'<div style="position:absolute;top:0;left:0;right:0;height:4px;background:{cor};'
         f'border-radius:14px 14px 0 0;"></div>'

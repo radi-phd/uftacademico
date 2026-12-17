@@ -236,8 +236,10 @@ CSS_COMPONENTES = '''
 }
 .insight {
     display: flex; gap: 12px; align-items: flex-start;
-    background: var(--cor-card); border: 1px solid var(--cor-borda);
-    border-left: 6px solid var(--cor-destaque); border-radius: 12px;
+    background: var(--cor-card);
+    background: linear-gradient(135deg, rgba(255,255,255,.98) 0%, rgba(240,247,250,.96) 100%);
+    border: 1px solid rgba(148,163,184,.28);
+    border-radius: 12px;
     padding: 14px 16px; line-height: 1.5; font-size: 0.92rem;
 }
 .insight-icone { font-size: 1.5rem; line-height: 1; }
