@@ -1,6 +1,8 @@
 <a id="topo"></a>
 
-# Indicadores Acadêmicos · UFT
+<div align="center">
+<h1> 🎓 Indicadores Acadêmicos · UFT</h1>
+</div>
 
 Painel em Streamlit que calcula, por **campus · curso · ano de ingresso**, três indicadores a partir do relatório 16.11.03a (ODS) da Universidade Federal do Tocantins:
 
