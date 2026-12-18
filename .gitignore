@@ -6,7 +6,6 @@ __pycache__/
 .idea/
 
 # Dados de alunos (LGPD) — nunca enviar ao GitHub
-*.xlsx
 *.csv
 .~lock.*
 

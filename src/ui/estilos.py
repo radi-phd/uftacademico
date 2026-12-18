@@ -236,8 +236,10 @@ CSS_COMPONENTES = '''
 }
 .insight {
     display: flex; gap: 12px; align-items: flex-start;
-    background: var(--cor-card); border: 1px solid var(--cor-borda);
-    border-left: 6px solid var(--cor-destaque); border-radius: 12px;
+    background: var(--cor-card);
+    background: linear-gradient(135deg, rgba(255,255,255,.98) 0%, rgba(240,247,250,.96) 100%);
+    border: 1px solid rgba(148,163,184,.28);
+    border-radius: 12px;
     padding: 14px 16px; line-height: 1.5; font-size: 0.92rem;
 }
 .insight-icone { font-size: 1.5rem; line-height: 1; }
@@ -267,42 +269,90 @@ CSS_COMPONENTES = '''
 }
 
 @media (max-width: 600px) {
+    /* O drawer nativo continua disponível; dá mais área útil ao conteúdo. */
+    [data-testid="stAppViewContainer"] .main .block-container {
+        padding: 1rem 0.85rem 2rem !important;
+        max-width: 100% !important;
+    }
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        gap: 0.65rem !important;
+    }
+    [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+        flex: 1 1 100% !important;
+        min-width: 100% !important;
+        width: 100% !important;
+    }
+    /* KPIs usam HTML próprio: duas colunas em celulares comuns, uma em telas estreitas. */
+    .kpi-wrapper {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+    .kpi-wrapper > div {
+        min-width: 0 !important;
+        padding: 13px 10px !important;
+        overflow-wrap: anywhere;
+    }
+    .kpi-wrapper > div > div:nth-child(3) { font-size: 1.45rem !important; }
+    .kpi-wrapper > div > div:nth-child(4) { font-size: 0.61rem !important; letter-spacing: .04em !important; }
+    .insights-wrapper { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .insight { padding: 12px; gap: 10px; font-size: 0.86rem; overflow-wrap: anywhere; }
+    .resumo-filtros { gap: 6px; font-size: 0.76rem; margin: 0 0 14px; }
+    .resumo-filtros .chip { padding: 4px 9px; max-width: 100%; overflow-wrap: anywhere; }
+    [data-testid="stTabs"] [role="tablist"] {
+        gap: 6px; overflow-x: auto; flex-wrap: nowrap;
+        scrollbar-width: thin; padding-bottom: 2px;
+    }
+    [data-testid="stTab"] { flex: 0 0 auto; padding: 10px 12px !important; }
+    [data-testid="stTab"] p { font-size: 0.83rem !important; white-space: nowrap; }
+    /* O cabeçalho duplicado não cobre o conteúdo durante a rolagem do celular. */
+    #uft-header-sticky { display: none !important; }
     #uft-header-original {
-        padding: 18px 16px !important; gap: 12px !important;
-        border-radius: 10px !important;
+        padding: 16px 14px !important; gap: 11px !important;
+        margin-bottom: 16px !important; border-radius: 10px !important;
     }
     #uft-header-original > div:first-child {
-        width: 52px !important; height: 52px !important; padding: 5px !important;
-        box-sizing: border-box !important; border-radius: 9px !important;
+        width: 46px !important; height: 46px !important; padding: 4px !important;
+        box-sizing: border-box !important; border-radius: 8px !important;
     }
-    #uft-header-original > div:first-child img { width: auto !important; height: 42px !important; }
+    #uft-header-original > div:first-child img { width: auto !important; height: 38px !important; }
     #uft-header-original > div:last-child { min-width: 0; }
     #uft-header-original > div:last-child > div:first-child {
-        font-size: 1.05rem !important; line-height: 1.2;
+        font-size: clamp(0.9rem, 4.2vw, 1.05rem) !important;
+        line-height: 1.2; overflow-wrap: anywhere;
     }
     #uft-header-original > div:last-child > div:last-child {
-        font-size: 0.72rem !important; line-height: 1.35;
+        font-size: 0.69rem !important; line-height: 1.35;
     }
-    #uft-header-sticky {
-        gap: 10px !important; padding: 8px 12px !important;
-        border-radius: 0 0 10px 10px !important;
-    }
-    #uft-header-sticky > div:first-child {
-        width: 36px !important; height: 36px !important; padding: 3px !important;
-        border-radius: 7px !important;
-    }
-    #uft-header-sticky > div:first-child img { height: 30px !important; }
-    #uft-header-sticky > div:last-child > div:first-child {
-        font-size: clamp(0.76rem, 3.7vw, 0.94rem) !important;
-        letter-spacing: -0.025em !important;
-    }
+    [data-testid="stSidebar"] [data-testid="stButtonGroup"] > div,
+    [data-testid="stSidebar"] [data-testid="stPills"] > div { flex-wrap: wrap !important; }
+    [data-testid="stSidebar"] [data-testid="stButtonGroup"] button,
+    [data-testid="stSidebar"] [data-testid="stPills"] button,
+    [data-testid="stSidebar"] .stButton button { min-height: 42px !important; }
+    [data-baseweb="select"] > div { min-height: 44px !important; }
+    [data-testid="stSlider"] [role="slider"] { width: 24px !important; height: 24px !important; }
+    .explica { padding: 13px 14px; font-size: 0.88rem; }
+    .rodape { margin-top: 24px; padding: 16px 4px 18px; }
+    .glossario { font-size: 0.78rem; }
+    .glossario td:first-child { white-space: normal; }
+    [data-testid="stPlotlyChart"] { min-width: 0 !important; }
+    [data-testid="stDataFrame"] { max-width: 100%; }
 }
 
 @media (max-width: 360px) {
-    #uft-header-sticky { gap: 8px !important; padding-right: 9px !important; padding-left: 9px !important; }
-    #uft-header-sticky > div:first-child { width: 32px !important; height: 32px !important; }
-    #uft-header-sticky > div:first-child img { height: 26px !important; }
-    #uft-header-sticky > div:last-child > div:first-child { font-size: 0.76rem !important; }
+    .kpi-wrapper { grid-template-columns: minmax(0, 1fr); }
+    .kpi-wrapper > div { padding: 12px 14px !important; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    [data-testid="stAppViewContainer"] .main .block-container {
+        padding-left: 1.5rem !important; padding-right: 1.5rem !important;
+    }
+    .kpi-wrapper { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .kpi-wrapper > div { min-width: 0 !important; }
+    .insights-wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Comparação com a UFT nos cartões do topo */
